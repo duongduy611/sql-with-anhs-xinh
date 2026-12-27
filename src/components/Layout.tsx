@@ -74,7 +74,7 @@ export function Layout() {
             <Logo />
             Học SQL cùng Ánh Xinh <HeartIcon className="text-rose-500" />
           </Link>
-          <nav className="flex items-center gap-1">
+          <nav className="flex flex-wrap items-center justify-end gap-1">
             <NavLink to="/" end className={navClass}>
               Trang chủ
             </NavLink>
@@ -86,6 +86,9 @@ export function Layout() {
             </NavLink>
             <NavLink to="/exercises" className={navClass}>
               Bài tập
+            </NavLink>
+            <NavLink to="/tests" className={navClass}>
+              Kiểm tra
             </NavLink>
           </nav>
         </div>

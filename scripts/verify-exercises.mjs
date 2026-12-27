@@ -30,6 +30,17 @@ async function loadExercises() {
 
 const { SCHEMA_SQL } = await loadTs('src/db/schema.ts');
 const { EXERCISES } = await loadExercises();
+const { LESSONS } = await loadTs('src/content/lessons.ts');
+const { CONTENT_COUNTS } = await loadTs('src/content/counts.ts');
+const { runSql } = await loadTs('src/lib/sqlExecution.ts');
+
+if (CONTENT_COUNTS.lessons !== LESSONS.length || CONTENT_COUNTS.exercises !== EXERCISES.length) {
+  throw new Error('Content counts are out of date. Update src/content/counts.ts.');
+}
+if (new Set(EXERCISES.map((ex) => ex.id)).size !== EXERCISES.length ||
+    new Set(LESSONS.map((lesson) => lesson.slug)).size !== LESSONS.length) {
+  throw new Error('Duplicate exercise IDs or lesson slugs.');
+}
 
 const SQL = await initSqlJs({ locateFile: (f) => 'node_modules/sql.js/dist/' + f });
 
@@ -39,8 +50,9 @@ for (const ex of EXERCISES) {
   const db = new SQL.Database();
   db.run(SCHEMA_SQL);
   try {
-    const res = db.exec(ex.solutionSql);
-    const rows = res.length ? res[0].values.length : 0;
+    const outcome = runSql(db, ex.solutionSql);
+    if (outcome.error) throw new Error(outcome.error);
+    const rows = outcome.results.at(-1)?.rows.length ?? 0;
     if (rows === 0) {
       empty++;
       console.log(`EMPTY  ${ex.id}  ${ex.title}  (0 dòng)`);

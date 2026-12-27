@@ -25,7 +25,7 @@ function readListSearch(state: unknown): string {
 export default function ExercisePage() {
   const { id } = useParams();
   const exercise = id ? getExercise(id) : undefined;
-  const { run, ready } = useDatabase();
+  const { runIsolated, ready } = useDatabase();
 
   const [sql, setSql] = useState('');
   const [outcome, setOutcome] = useState<RunOutcome | null>(null);
@@ -64,9 +64,9 @@ export default function ExercisePage() {
     );
   }
 
-  function handleRun() {
+  async function handleRun() {
     setCheck(null);
-    setOutcome(run(sql));
+    setOutcome(await runIsolated(sql));
   }
 
   async function handleCheck() {

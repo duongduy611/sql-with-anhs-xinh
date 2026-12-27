@@ -11,12 +11,12 @@ interface Props {
 
 /** Khối SQL có thể chỉnh sửa và chạy trực tiếp ngay trong bài học. */
 export function RunnableQuery({ initialSql, caption }: Props) {
-  const { run, ready } = useDatabase();
+  const { runIsolated, ready } = useDatabase();
   const [value, setValue] = useState(initialSql.trim());
   const [outcome, setOutcome] = useState<RunOutcome | null>(null);
 
-  function handleRun() {
-    setOutcome(run(value));
+  async function handleRun() {
+    setOutcome(await runIsolated(value));
   }
 
   return (

@@ -17,6 +17,11 @@ export default function PracticePage() {
     setOutcome(run(sql));
   }
 
+  async function handleReset() {
+    await reset();
+    setOutcome(null);
+  }
+
   function insert(text: string) {
     setSql((prev) => {
       const needsSpace = prev.length > 0 && !/\s$/.test(prev);
@@ -65,7 +70,7 @@ export default function PracticePage() {
               ▶ Chạy truy vấn
             </button>
             <button
-              onClick={() => reset()}
+              onClick={handleReset}
               disabled={resetting}
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
             >

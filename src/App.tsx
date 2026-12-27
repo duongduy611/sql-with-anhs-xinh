@@ -1,14 +1,23 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
 import { Layout } from './components/Layout';
 import HomePage from './pages/HomePage';
-import LearnPage from './pages/LearnPage';
-import LessonPage from './pages/LessonPage';
-import PracticePage from './pages/PracticePage';
-import ExercisesPage from './pages/ExercisesPage';
-import ExercisePage from './pages/ExercisePage';
+
+const LearnPage = lazy(() => import('./pages/LearnPage'));
+const LessonPage = lazy(() => import('./pages/LessonPage'));
+const PracticePage = lazy(() => import('./pages/PracticePage'));
+const ExercisesPage = lazy(() => import('./pages/ExercisesPage'));
+const ExercisePage = lazy(() => import('./pages/ExercisePage'));
+const TestsPage = lazy(() => import('./pages/TestsPage'));
+const TestPage = lazy(() => import('./pages/TestPage'));
+
+function LoadingPage() {
+  return <p role="status" className="py-6 text-slate-500">Đang tải trang…</p>;
+}
 
 export default function App() {
   return (
+    <Suspense fallback={<LoadingPage />}>
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
@@ -17,8 +26,11 @@ export default function App() {
         <Route path="/practice" element={<PracticePage />} />
         <Route path="/exercises" element={<ExercisesPage />} />
         <Route path="/exercises/:id" element={<ExercisePage />} />
+        <Route path="/tests" element={<TestsPage />} />
+        <Route path="/tests/:slug" element={<TestPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
+    </Suspense>
   );
 }

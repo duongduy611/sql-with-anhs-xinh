@@ -15,6 +15,7 @@ interface DbContextValue {
   error: string | null;
   resetting: boolean;
   run: (sql: string) => RunOutcome;
+  runIsolated: (sql: string) => Promise<RunOutcome>;
   reset: () => Promise<void>;
 }
 
@@ -71,9 +72,23 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  // Lesson and exercise examples always start with the original dataset.
+  const runIsolated = useCallback(async (sql: string): Promise<RunOutcome> => {
+    try {
+      const isolated = await createDatabase();
+      try {
+        return runSql(isolated, sql);
+      } finally {
+        isolated.close();
+      }
+    } catch (e) {
+      return { results: [], error: e instanceof Error ? e.message : String(e), elapsedMs: 0, rowsAffected: 0 };
+    }
+  }, []);
+
   return (
     <DatabaseContext.Provider
-      value={{ db, ready, error, resetting, run, reset }}
+      value={{ db, ready, error, resetting, run, runIsolated, reset }}
     >
       {children}
     </DatabaseContext.Provider>

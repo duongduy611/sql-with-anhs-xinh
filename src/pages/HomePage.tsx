@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
 import { HeartIcon } from '../components/HeartIcon';
 import { RunnableQuery } from '../components/RunnableQuery';
-import { LESSONS } from '../content/lessons';
-import { EXERCISES } from '../content/exercises';
+import { CONTENT_COUNTS } from '../content/counts';
 
 function FeatureCard({
   to,
@@ -66,12 +65,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="grid gap-5 sm:grid-cols-3">
+      <section className="grid gap-5 sm:grid-cols-2">
         <FeatureCard
           to="/learn"
           icon="📘"
           title="Bài học"
-          desc={`${LESSONS.length} bài giảng từ SELECT đến JOIN, truy vấn con, CTE và hàm cửa sổ — đủ các lệnh dùng trong bài tập, kèm ví dụ chạy được ngay.`}
+          desc={`${CONTENT_COUNTS.lessons} bài giảng từ SELECT đến JOIN, truy vấn con, CTE và hàm cửa sổ — đủ các lệnh dùng trong bài tập, kèm ví dụ chạy được ngay.`}
           cta="Xem bài học"
         />
         <FeatureCard
@@ -85,8 +84,15 @@ export default function HomePage() {
           to="/exercises"
           icon="🎯"
           title="Bài tập"
-          desc={`${EXERCISES.length} bài tập nghiệp vụ ngân hàng, tự chấm điểm, có gợi ý và đáp án mẫu.`}
+          desc={`${CONTENT_COUNTS.exercises} bài tập nghiệp vụ ngân hàng, tự chấm điểm, có gợi ý và đáp án mẫu.`}
           cta="Luyện tập"
+        />
+        <FeatureCard
+          to="/tests"
+          icon="📝"
+          title="Kiểm tra"
+          desc={`${CONTENT_COUNTS.tests} đề kiểm tra, mỗi đề có trắc nghiệm lý thuyết và câu viết SQL. Đề tổng hợp gồm 10 câu trắc nghiệm và 30 câu SQL: 15 dễ, 10 trung bình, 5 khó.`}
+          cta="Vào làm bài"
         />
       </section>
 
