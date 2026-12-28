@@ -1,4 +1,5 @@
 import type { Database } from 'sql.js';
+import { toSqliteSql } from './oracleDialect';
 
 export interface QueryResult {
   columns: string[];
@@ -25,11 +26,16 @@ export function runSql(db: Database, sql: string): RunOutcome {
     return { results: [], error: 'Hãy nhập câu SQL trước khi chạy.', elapsedMs: 0, rowsAffected: 0 };
   }
 
+  const translated = toSqliteSql(sql);
+  if (translated.error) {
+    return { results: [], error: translated.error, elapsedMs: 0, rowsAffected: 0 };
+  }
+
   const start = performance.now();
   try {
     const results: QueryResult[] = [];
     const changesBefore = Number(db.exec('SELECT total_changes()')[0].values[0][0]);
-    for (const statement of db.iterateStatements(sql)) {
+    for (const statement of db.iterateStatements(translated.sql)) {
       try {
         const columns = statement.getColumnNames();
         const rows: unknown[][] = [];

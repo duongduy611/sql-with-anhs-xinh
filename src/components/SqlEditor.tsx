@@ -1,7 +1,8 @@
 import { useMemo, type KeyboardEvent } from 'react';
 import CodeMirror, { EditorView } from '@uiw/react-codemirror';
-import { sql, SQLite } from '@codemirror/lang-sql';
+import { sql, PLSQL } from '@codemirror/lang-sql';
 import { SCHEMA_TABLES } from '../db/schema';
+import { useTheme } from './ThemeProvider';
 
 interface Props {
   value: string;
@@ -27,9 +28,10 @@ export function SqlEditor({
   readOnly = false,
   placeholder,
 }: Props) {
+  const { resolved } = useTheme();
   const extensions = useMemo(
     () => [
-      sql({ dialect: SQLite, schema: schemaMap, upperCaseKeywords: true }),
+      sql({ dialect: PLSQL, schema: schemaMap, upperCaseKeywords: true }),
       EditorView.lineWrapping,
     ],
     [],
@@ -45,12 +47,13 @@ export function SqlEditor({
   return (
     <div
       onKeyDown={handleKeyDown}
-      className="overflow-hidden rounded-lg border border-slate-300 bg-white shadow-sm transition focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-100"
+      className="overflow-hidden rounded-lg border border-slate-300 bg-white shadow-sm transition focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-100 dark:border-slate-600 dark:bg-slate-900 dark:focus-within:ring-indigo-900"
     >
       <CodeMirror
         value={value}
         height={height}
         minHeight={minHeight}
+        theme={resolved}
         extensions={extensions}
         onChange={onChange}
         editable={!readOnly}

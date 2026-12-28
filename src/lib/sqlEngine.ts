@@ -15,7 +15,7 @@ export function getSqlEngine(): Promise<SqlJsStatic> {
   return sqlPromise;
 }
 
-/** Tạo một database mới trong bộ nhớ và nạp sẵn dữ liệu ngân hàng mẫu. */
+/** Tạo một database mới trong bộ nhớ và nạp sẵn dữ liệu CMS/IST mẫu. */
 export async function createDatabase(): Promise<Database> {
   const SQL = await getSqlEngine();
   const db = new SQL.Database();

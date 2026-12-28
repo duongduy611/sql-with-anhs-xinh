@@ -20,9 +20,9 @@ export function RunnableQuery({ initialSql, caption }: Props) {
   }
 
   return (
-    <div className="my-5 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+    <div className="my-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/70 p-3">
       {caption && (
-        <p className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-400">
+        <p className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500">
           {caption}
         </p>
       )}
@@ -35,7 +35,7 @@ export function RunnableQuery({ initialSql, caption }: Props) {
         >
           ▶ Chạy thử
         </button>
-        <span className="text-xs text-slate-400">
+        <span className="text-xs text-slate-400 dark:text-slate-500">
           hoặc nhấn Ctrl/⌘ + Enter
         </span>
       </div>

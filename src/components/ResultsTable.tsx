@@ -9,16 +9,16 @@ export function ResultGrid({
 }) {
   return (
     <div
-      className="overflow-auto rounded-lg border border-slate-200"
+      className="overflow-auto rounded-lg border border-slate-200 dark:border-slate-700"
       style={{ maxHeight }}
     >
       <table className="min-w-full border-collapse text-sm">
-        <thead className="sticky top-0 bg-slate-100 text-left">
+        <thead className="sticky top-0 bg-slate-100 dark:bg-slate-800 text-left">
           <tr>
             {result.columns.map((c, i) => (
               <th
                 key={i}
-                className="whitespace-nowrap border-b border-slate-200 px-3 py-2 font-semibold text-slate-700"
+                className="whitespace-nowrap border-b border-slate-200 dark:border-slate-700 px-3 py-2 font-semibold text-slate-700 dark:text-slate-200"
               >
                 {c}
               </th>
@@ -27,14 +27,14 @@ export function ResultGrid({
         </thead>
         <tbody>
           {result.rows.map((row, ri) => (
-            <tr key={ri} className="odd:bg-white even:bg-slate-50">
+            <tr key={ri} className="odd:bg-white dark:odd:bg-slate-900 even:bg-slate-50 dark:even:bg-slate-800/80">
               {row.map((cell, ci) => (
                 <td
                   key={ci}
-                  className="whitespace-nowrap border-b border-slate-100 px-3 py-1.5 font-mono text-slate-700"
+                  className="whitespace-nowrap border-b border-slate-100 dark:border-slate-800 px-3 py-1.5 font-mono text-slate-700 dark:text-slate-200"
                 >
                   {cell === null || cell === undefined ? (
-                    <span className="italic text-slate-400">NULL</span>
+                    <span className="italic text-slate-400 dark:text-slate-500">NULL</span>
                   ) : (
                     String(cell)
                   )}
@@ -46,7 +46,7 @@ export function ResultGrid({
             <tr>
               <td
                 colSpan={Math.max(result.columns.length, 1)}
-                className="px-3 py-6 text-center text-slate-400"
+                className="px-3 py-6 text-center text-slate-400 dark:text-slate-500"
               >
                 Truy vấn hợp lệ nhưng không có dòng nào khớp.
               </td>
@@ -63,7 +63,7 @@ export function ResultsTable({ outcome }: { outcome: RunOutcome | null }) {
 
   if (outcome.error) {
     return (
-      <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+      <div className="rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/50 px-4 py-3 text-sm text-red-700 dark:text-red-300">
         <span className="font-semibold">Lỗi: </span>
         {outcome.error}
       </div>
@@ -74,7 +74,7 @@ export function ResultsTable({ outcome }: { outcome: RunOutcome | null }) {
 
   if (!result) {
     return (
-      <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+      <div className="rounded-lg border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/50 px-4 py-3 text-sm text-emerald-700 dark:text-emerald-300">
         Thực thi thành công
         {outcome.rowsAffected
           ? ` · ${outcome.rowsAffected} dòng bị thay đổi`
@@ -86,7 +86,7 @@ export function ResultsTable({ outcome }: { outcome: RunOutcome | null }) {
 
   return (
     <div>
-      <div className="mb-2 text-xs text-slate-500">
+      <div className="mb-2 text-xs text-slate-500 dark:text-slate-400">
         {result.rows.length} dòng · {outcome.elapsedMs.toFixed(1)} ms
       </div>
       <ResultGrid result={result} />

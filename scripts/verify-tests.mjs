@@ -10,12 +10,30 @@ async function loadTs(path) {
   return import(url);
 }
 
+async function loadSqlExecution() {
+  const dialect = await transform(readFileSync('src/lib/oracleDialect.ts', 'utf8'), {
+    loader: 'ts',
+    format: 'esm',
+  });
+  const dialectUrl =
+    'data:text/javascript;base64,' + Buffer.from(dialect.code).toString('base64');
+  const execution = await transform(readFileSync('src/lib/sqlExecution.ts', 'utf8'), {
+    loader: 'ts',
+    format: 'esm',
+  });
+  const code = execution.code.replace(
+    /from ['"]\.\/oracleDialect['"]/,
+    `from ${JSON.stringify(dialectUrl)}`,
+  );
+  return import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
+}
+
 const { SCHEMA_SQL } = await loadTs('src/db/schema.ts');
 const { TESTS, countTestQuestions, countByDifficulty, countByKind } = await loadTs(
   'src/content/tests.ts',
 );
 const { CONTENT_COUNTS } = await loadTs('src/content/counts.ts');
-const { runSql } = await loadTs('src/lib/sqlExecution.ts');
+const { runSql } = await loadSqlExecution();
 
 if (CONTENT_COUNTS.tests !== TESTS.length) {
   throw new Error('Content counts are out of date. Update src/content/counts.ts.');

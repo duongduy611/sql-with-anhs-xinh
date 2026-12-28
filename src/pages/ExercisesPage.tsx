@@ -4,9 +4,9 @@ import { EXERCISES, type Difficulty } from '../content/exercises';
 import { getSolved } from '../lib/progress';
 
 const diffStyles: Record<Difficulty, string> = {
-  Dễ: 'bg-emerald-100 text-emerald-700',
-  'Trung bình': 'bg-amber-100 text-amber-700',
-  Khó: 'bg-rose-100 text-rose-700',
+  Dễ: 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300',
+  'Trung bình': 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300',
+  Khó: 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300',
 };
 
 const LEVELS = ['Dễ', 'Trung bình', 'Khó'] as const;
@@ -92,7 +92,7 @@ function Pagination({
         </span>
         <span className="hidden sm:inline">Trước</span>
       </PageLink>
-      <span className="inline-flex h-9 min-w-[4.5rem] items-center justify-center px-2 text-sm font-medium tabular-nums text-slate-600">
+      <span className="inline-flex h-9 min-w-[4.5rem] items-center justify-center px-2 text-sm font-medium tabular-nums text-slate-600 dark:text-slate-300">
         {shown}/{total}
       </span>
       <PageLink
@@ -125,8 +125,8 @@ function PageLink({
 }) {
   const className = `inline-flex h-9 items-center justify-center rounded-lg px-0 text-sm font-medium transition ${box} ${
     disabled
-      ? 'cursor-not-allowed text-slate-300'
-      : 'text-slate-600 hover:bg-slate-100'
+      ? 'cursor-not-allowed text-slate-300 dark:text-slate-600'
+      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
   }`;
 
   if (disabled) {
@@ -167,7 +167,7 @@ function FilterButton({
       className={`rounded-full px-3 py-1 text-sm font-medium transition ${
         pressed
           ? activeClass
-          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
       }`}
     >
       {children}
@@ -272,19 +272,19 @@ export default function ExercisesPage() {
     <div>
       <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-800">Bài tập SQL</h1>
-          <p className="mt-1 text-slate-500">
+          <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-100">Bài tập SQL</h1>
+          <p className="mt-1 text-slate-500 dark:text-slate-400">
             Tự viết truy vấn và bấm “Kiểm tra” để được chấm điểm ngay.
           </p>
         </div>
-        <div className="rounded-full bg-indigo-50 px-4 py-1.5 text-sm font-medium text-indigo-700">
+        <div className="rounded-full bg-indigo-50 dark:bg-indigo-950/50 px-4 py-1.5 text-sm font-medium text-indigo-700 dark:text-indigo-300">
           Đã giải {doneCount}/{EXERCISES.length}
         </div>
       </header>
 
       <div className="mb-5 flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Lọc theo độ khó">
-          <span className="w-full text-xs font-semibold uppercase tracking-wide text-slate-400 sm:w-24">
+          <span className="w-full text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500 sm:w-24">
             Độ khó
           </span>
           <FilterButton
@@ -312,7 +312,7 @@ export default function ExercisesPage() {
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Lọc theo tiến độ">
-          <span className="w-full text-xs font-semibold uppercase tracking-wide text-slate-400 sm:w-24">
+          <span className="w-full text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-slate-500 sm:w-24">
             Trạng thái
           </span>
           <FilterButton
@@ -340,7 +340,7 @@ export default function ExercisesPage() {
       </div>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-slate-500 dark:text-slate-400">
           {filtered.length === 0
             ? '0 bài'
             : `${start + 1}–${end} / ${filtered.length} bài`}
@@ -357,12 +357,12 @@ export default function ExercisesPage() {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-          <p className="text-slate-600">Không có bài nào khớp bộ lọc.</p>
+        <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-8 text-center">
+          <p className="text-slate-600 dark:text-slate-300">Không có bài nào khớp bộ lọc.</p>
           <button
             type="button"
             onClick={() => applyFilters('all', 'all')}
-            className="mt-3 text-sm font-medium text-indigo-600 hover:underline"
+            className="mt-3 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
           >
             Xóa bộ lọc
           </button>
@@ -377,27 +377,25 @@ export default function ExercisesPage() {
                 key={ex.id}
                 to={`/exercises/${ex.id}`}
                 state={{ listSearch }}
-                className="group flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:shadow-md"
+                className="group flex items-center gap-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 shadow-sm transition hover:border-indigo-300 dark:hover:border-indigo-500 hover:shadow-md"
               >
                 <div
                   className={`flex h-9 w-9 flex-none items-center justify-center rounded-full text-sm font-bold ${
                     done
                       ? 'bg-emerald-500 text-white'
-                      : 'bg-slate-100 text-slate-500'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
                   }`}
                 >
                   {done ? '✓' : number}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h3 className="truncate font-semibold text-slate-800 group-hover:text-indigo-700">
+                  <h3 className="truncate font-semibold text-slate-800 dark:text-slate-100 group-hover:text-indigo-700 dark:group-hover:text-indigo-300">
                     {ex.title}
                   </h3>
-                  <p className="truncate text-sm text-slate-500">{ex.topic}</p>
+                  <p className="truncate text-sm text-slate-500 dark:text-slate-400">{ex.topic}</p>
                 </div>
                 <span
-                  className={`flex-none rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-                    diffStyles[ex.difficulty]
-                  }`}
+                  className={`flex-none rounded-full px-2.5 py-0.5 text-[11px] font-medium ${ diffStyles[ex.difficulty] }`}
                 >
                   {ex.difficulty}
                 </span>
