@@ -12,7 +12,7 @@ const TestsPage = lazy(() => import('./pages/TestsPage'));
 const TestPage = lazy(() => import('./pages/TestPage'));
 
 function LoadingPage() {
-  return <p role="status" className="py-6 text-slate-500">Đang tải trang…</p>;
+  return <p role="status" className="py-6 text-slate-500 dark:text-slate-400">Đang tải trang…</p>;
 }
 
 export default function App() {
@@ -22,6 +22,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/learn" element={<LearnPage />} />
+        <Route path="/learn/ham-sqlite" element={<Navigate to="/learn/ham-oracle" replace />} />
         <Route path="/learn/:slug" element={<LessonPage />} />
         <Route path="/practice" element={<PracticePage />} />
         <Route path="/exercises" element={<ExercisesPage />} />

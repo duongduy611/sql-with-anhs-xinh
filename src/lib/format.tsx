@@ -12,7 +12,7 @@ export function InlineText({ text }: { text: string }): ReactNode {
           return (
             <code
               key={i}
-              className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.85em] text-indigo-700"
+              className="rounded bg-slate-100 dark:bg-slate-800 px-1 py-0.5 font-mono text-[0.85em] text-indigo-700 dark:text-indigo-300"
             >
               {p.slice(1, -1)}
             </code>

@@ -11,9 +11,9 @@ import { checkAnswer, type CheckResult } from '../lib/check';
 import { markSolved } from '../lib/progress';
 
 const diffStyles: Record<Difficulty, string> = {
-  Dễ: 'bg-emerald-100 text-emerald-700',
-  'Trung bình': 'bg-amber-100 text-amber-700',
-  Khó: 'bg-rose-100 text-rose-700',
+  Dễ: 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300',
+  'Trung bình': 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300',
+  Khó: 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300',
 };
 
 function readListSearch(state: unknown): string {
@@ -52,11 +52,11 @@ export default function ExercisePage() {
 
   if (!exercise) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-        <p className="text-slate-600">Không tìm thấy bài tập này.</p>
+      <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-8 text-center">
+        <p className="text-slate-600 dark:text-slate-300">Không tìm thấy bài tập này.</p>
         <Link
           to={backToList}
-          className="mt-3 inline-block text-indigo-600 hover:underline"
+          className="mt-3 inline-block text-indigo-600 dark:text-indigo-400 hover:underline"
         >
           ← Về danh sách bài tập
         </Link>
@@ -100,7 +100,7 @@ export default function ExercisePage() {
     <div>
       <Link
         to={backToList}
-        className="text-sm text-indigo-600 hover:underline"
+        className="text-sm text-indigo-600 dark:text-indigo-400 hover:underline"
       >
         ← Danh sách bài tập
       </Link>
@@ -109,23 +109,21 @@ export default function ExercisePage() {
         <div className="space-y-4 lg:col-span-2">
           <header>
             <div className="mb-1 flex items-center gap-2">
-              <h1 className="text-2xl font-bold text-slate-800">
+              <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-100">
                 {exercise.title}
               </h1>
               <span
-                className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-                  diffStyles[exercise.difficulty]
-                }`}
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${ diffStyles[exercise.difficulty] }`}
               >
                 {exercise.difficulty}
               </span>
             </div>
-            <p className="text-xs uppercase tracking-wide text-slate-400">
+            <p className="text-xs uppercase tracking-wide text-slate-400 dark:text-slate-500">
               {exercise.topic}
             </p>
           </header>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 text-slate-700 dark:text-slate-200">
             {exercise.prompt}
           </div>
 
@@ -158,23 +156,23 @@ export default function ExercisePage() {
                   return !open;
                 })
               }
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+              className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 transition hover:bg-slate-50 dark:hover:bg-slate-800"
             >
               💡 Gợi ý
             </button>
             <button
               onClick={() => setShowSolution((v) => !v)}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+              className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 transition hover:bg-slate-50 dark:hover:bg-slate-800"
             >
               {showSolution ? 'Ẩn đáp án' : 'Xem đáp án'}
             </button>
           </div>
 
           {showHint && (
-            <div className="rounded-lg border-l-4 border-amber-400 bg-amber-50 px-4 py-3 text-sm text-slate-700">
+            <div className="rounded-lg border-l-4 border-amber-400 bg-amber-50 dark:bg-amber-950/40 px-4 py-3 text-sm text-slate-700 dark:text-slate-200">
               <div className="flex items-start gap-2">
                 <p className="min-w-0 flex-1">
-                  <span className="font-semibold text-amber-700">Gợi ý: </span>
+                  <span className="font-semibold text-amber-700 dark:text-amber-300">Gợi ý: </span>
                   {exercise.hint}
                 </p>
                 <button
@@ -182,7 +180,7 @@ export default function ExercisePage() {
                   onClick={() => setShowFrame((open) => !open)}
                   aria-expanded={showFrame}
                   aria-label={showFrame ? 'Ẩn khung câu lệnh' : 'Hiện khung câu lệnh'}
-                  className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-md text-amber-700 transition hover:bg-amber-100"
+                  className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-md text-amber-700 dark:text-amber-300 transition hover:bg-amber-100 dark:hover:bg-amber-900"
                 >
                   <svg
                     viewBox="0 0 20 20"
@@ -195,10 +193,10 @@ export default function ExercisePage() {
               </div>
               {showFrame && (
                 <div className="mt-2">
-                  <p className="mb-1 text-xs font-medium text-amber-700">
+                  <p className="mb-1 text-xs font-medium text-amber-700 dark:text-amber-300">
                     Khung câu lệnh — chỗ ... là phần bạn tự viết
                   </p>
-                  <pre className="overflow-auto whitespace-pre-wrap rounded-md bg-white px-3 py-2 font-mono text-[13px] leading-5 text-slate-800">
+                  <pre className="overflow-auto whitespace-pre-wrap rounded-md bg-white dark:bg-slate-900 px-3 py-2 font-mono text-[13px] leading-5 text-slate-800 dark:text-slate-100">
                     {exercise.starterSql}
                   </pre>
                 </div>
@@ -207,8 +205,8 @@ export default function ExercisePage() {
           )}
 
           {showSolution && (
-            <div className="rounded-lg border border-slate-200 bg-slate-900 px-4 py-3">
-              <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-400">
+            <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-900 px-4 py-3">
+              <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500">
                 Đáp án mẫu
               </p>
               <pre className="overflow-auto whitespace-pre-wrap font-mono text-sm text-emerald-300">
@@ -221,8 +219,8 @@ export default function ExercisePage() {
             <div
               className={`rounded-lg border px-4 py-3 text-sm ${
                 check.correct
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                  : 'border-rose-200 bg-rose-50 text-rose-800'
+                  ? 'border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300'
+                  : 'border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300'
               }`}
             >
               <span className="font-semibold">
@@ -234,7 +232,7 @@ export default function ExercisePage() {
 
           {check && !check.correct && check.userResult && (
             <div>
-              <p className="mb-1 text-sm font-medium text-slate-600">
+              <p className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-300">
                 Kết quả của bạn
               </p>
               <ResultGrid result={check.userResult} maxHeight="240px" />
@@ -243,7 +241,7 @@ export default function ExercisePage() {
 
           {check && !check.correct && check.expectedResult && (
             <div>
-              <p className="mb-1 text-sm font-medium text-slate-600">
+              <p className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-300">
                 Kết quả mong đợi
               </p>
               <ResultGrid result={check.expectedResult} maxHeight="240px" />
@@ -252,19 +250,19 @@ export default function ExercisePage() {
 
           {outcome && (
             <div>
-              <p className="mb-1 text-sm font-medium text-slate-600">
+              <p className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-300">
                 Kết quả chạy thử
               </p>
               <ResultsTable outcome={outcome} />
             </div>
           )}
 
-          <nav className="flex items-center justify-between gap-4 border-t border-slate-200 pt-5">
+          <nav className="flex items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-700 pt-5">
             {prev ? (
               <Link
                 to={`/exercises/${prev.id}`}
                 state={{ listSearch }}
-                className="text-sm text-slate-600 hover:text-indigo-600"
+                className="text-sm text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400"
               >
                 ← {prev.title}
               </Link>
@@ -275,7 +273,7 @@ export default function ExercisePage() {
               <Link
                 to={`/exercises/${next.id}`}
                 state={{ listSearch }}
-                className="text-sm text-slate-600 hover:text-indigo-600"
+                className="text-sm text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400"
               >
                 {next.title} →
               </Link>
@@ -285,7 +283,7 @@ export default function ExercisePage() {
           </nav>
         </div>
 
-        <div className="lg:col-span-1">
+        <div className="lg:col-span-1 lg:self-start">
           <SchemaReference onInsert={insert} />
         </div>
       </div>

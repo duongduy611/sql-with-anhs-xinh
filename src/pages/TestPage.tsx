@@ -24,16 +24,16 @@ import {
 } from '../lib/testProgress';
 
 const levelStyles: Record<TestLevel, string> = {
-  'Cơ bản': 'bg-emerald-100 text-emerald-700',
-  'Trung cấp': 'bg-amber-100 text-amber-700',
-  'Nâng cao': 'bg-rose-100 text-rose-700',
-  'Tổng hợp': 'bg-indigo-100 text-indigo-700',
+  'Cơ bản': 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300',
+  'Trung cấp': 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300',
+  'Nâng cao': 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300',
+  'Tổng hợp': 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300',
 };
 
 const difficultyStyles: Record<TestDifficulty, string> = {
-  Dễ: 'bg-emerald-100 text-emerald-700',
-  'Trung bình': 'bg-amber-100 text-amber-700',
-  Khó: 'bg-rose-100 text-rose-700',
+  Dễ: 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300',
+  'Trung bình': 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300',
+  Khó: 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300',
 };
 
 interface GradedQuestion {
@@ -62,17 +62,17 @@ function ChoiceList({
         const selected = value === option.id;
         const isCorrect = option.id === question.correctOptionId;
         let tone =
-          'border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50';
+          'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-indigo-300 dark:hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-950/60';
         if (submitted) {
           if (isCorrect) {
-            tone = 'border-emerald-300 bg-emerald-50';
+            tone = 'border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50';
           } else if (selected) {
-            tone = 'border-rose-300 bg-rose-50';
+            tone = 'border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/50';
           } else {
-            tone = 'border-slate-200 bg-white';
+            tone = 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900';
           }
         } else if (selected) {
-          tone = 'border-indigo-400 bg-indigo-50';
+          tone = 'border-indigo-400 bg-indigo-50 dark:bg-indigo-950/50';
         }
 
         return (
@@ -81,9 +81,9 @@ function ChoiceList({
             type="button"
             disabled={submitted}
             onClick={() => onChange(option.id)}
-            className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm text-slate-700 transition disabled:cursor-default ${tone}`}
+            className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm text-slate-700 dark:text-slate-200 transition disabled:cursor-default ${tone}`}
           >
-            <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600">
+            <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300">
               {optionLetter(optionIndex)}
             </span>
             <span>{option.text}</span>
@@ -161,11 +161,11 @@ export default function TestPage() {
 
   if (!test || !question) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-        <p className="text-slate-600">Không tìm thấy bài kiểm tra này.</p>
+      <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-8 text-center">
+        <p className="text-slate-600 dark:text-slate-300">Không tìm thấy bài kiểm tra này.</p>
         <Link
           to="/tests"
-          className="mt-3 inline-block text-indigo-600 hover:underline"
+          className="mt-3 inline-block text-indigo-600 dark:text-indigo-400 hover:underline"
         >
           ← Về danh sách kiểm tra
         </Link>
@@ -252,24 +252,22 @@ export default function TestPage() {
 
   return (
     <div>
-      <Link to="/tests" className="text-sm text-indigo-600 hover:underline">
+      <Link to="/tests" className="text-sm text-indigo-600 dark:text-indigo-400 hover:underline">
         ← Danh sách kiểm tra
       </Link>
 
       <header className="mt-3 mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="mb-1 flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-bold text-slate-800">{currentTest.title}</h1>
+            <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-100">{currentTest.title}</h1>
             <span
-              className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-                levelStyles[currentTest.level]
-              }`}
+              className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${ levelStyles[currentTest.level] }`}
             >
               {currentTest.level}
             </span>
           </div>
-          <p className="text-sm text-slate-500">{currentTest.summary}</p>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="text-sm text-slate-500 dark:text-slate-400">{currentTest.summary}</p>
+          <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
             {[
               kinds.choice > 0 ? `${kinds.choice} câu trắc nghiệm` : '',
               kinds.sql > 0 ? `${kinds.sql} câu viết SQL` : '',
@@ -281,7 +279,7 @@ export default function TestPage() {
               .join(' · ')}
           </p>
         </div>
-        <div className="rounded-full bg-slate-100 px-4 py-1.5 text-sm font-medium text-slate-600">
+        <div className="rounded-full bg-slate-100 dark:bg-slate-800 px-4 py-1.5 text-sm font-medium text-slate-600 dark:text-slate-300">
           {submitted
             ? `Điểm ${score}/${currentTest.questions.length}`
             : `Đã trả lời ${answeredCount}/${currentTest.questions.length} câu`}
@@ -292,8 +290,8 @@ export default function TestPage() {
         <div
           className={`mb-5 rounded-xl border px-4 py-3 text-sm ${
             passed
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-              : 'border-amber-200 bg-amber-50 text-amber-800'
+              ? 'border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300'
+              : 'border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300'
           }`}
         >
           <p className="font-semibold">
@@ -316,15 +314,15 @@ export default function TestPage() {
           const written = isAnswered(item, answers[item.id]);
           const grade = graded?.find((row) => row.id === item.id);
           const active = itemIndex === index;
-          let tone = 'bg-slate-100 text-slate-600';
+          let tone = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
           if (grade) {
             tone = grade.result.correct
               ? 'bg-emerald-500 text-white'
               : 'bg-rose-500 text-white';
           } else if (written) {
-            tone = 'bg-indigo-100 text-indigo-700';
+            tone = 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300';
           }
-          if (active) tone += ' ring-2 ring-indigo-400 ring-offset-1';
+          if (active) tone += ' ring-2 ring-indigo-400 ring-offset-1 dark:ring-offset-slate-950';
           return (
             <button
               key={item.id}
@@ -342,27 +340,25 @@ export default function TestPage() {
       <div className={`grid gap-6 ${isSql ? 'lg:grid-cols-3' : ''}`}>
         <div className={`space-y-4 ${isSql ? 'lg:col-span-2' : ''}`}>
           <div>
-            <p className="text-xs uppercase tracking-wide text-slate-400">
+            <p className="text-xs uppercase tracking-wide text-slate-400 dark:text-slate-500">
               Câu {index + 1} · {currentQuestion.topic}
             </p>
             <div className="mt-1 flex flex-wrap items-center gap-2">
-              <h2 className="text-xl font-semibold text-slate-800">
+              <h2 className="text-xl font-semibold text-slate-800 dark:text-slate-100">
                 {currentQuestion.title}
               </h2>
               <span
-                className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-                  difficultyStyles[currentQuestion.difficulty]
-                }`}
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${ difficultyStyles[currentQuestion.difficulty] }`}
               >
                 {currentQuestion.difficulty}
               </span>
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
+              <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 dark:text-slate-300">
                 {kindLabel(currentQuestion)}
               </span>
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
+          <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 text-slate-700 dark:text-slate-200">
             {currentQuestion.prompt}
           </div>
 
@@ -415,7 +411,7 @@ export default function TestPage() {
               </button>
             )}
             {!submitted && (
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-slate-400 dark:text-slate-500">
                 {isSql
                   ? 'Chạy thử để xem kết quả. Điểm chỉ tính khi nộp bài.'
                   : 'Chọn một đáp án. Điểm chỉ tính khi nộp bài.'}
@@ -427,8 +423,8 @@ export default function TestPage() {
             <div
               className={`rounded-lg border px-4 py-3 text-sm ${
                 currentGrade.result.correct
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                  : 'border-rose-200 bg-rose-50 text-rose-800'
+                  ? 'border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300'
+                  : 'border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300'
               }`}
             >
               <span className="font-semibold">
@@ -447,7 +443,7 @@ export default function TestPage() {
             !currentGrade.result.correct &&
             currentGrade.result.userResult && (
               <div>
-                <p className="mb-1 text-sm font-medium text-slate-600">
+                <p className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-300">
                   Kết quả của bạn
                 </p>
                 <ResultGrid
@@ -462,7 +458,7 @@ export default function TestPage() {
             !currentGrade.result.correct &&
             currentGrade.result.expectedResult && (
               <div>
-                <p className="mb-1 text-sm font-medium text-slate-600">
+                <p className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-300">
                   Kết quả mong đợi
                 </p>
                 <ResultGrid
@@ -473,8 +469,8 @@ export default function TestPage() {
             )}
 
           {submitted && currentQuestion.kind === 'sql' && (
-            <div className="rounded-lg border border-slate-200 bg-slate-900 px-4 py-3">
-              <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-400">
+            <div className="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-900 px-4 py-3">
+              <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500">
                 Đáp án mẫu
               </p>
               <pre className="overflow-auto whitespace-pre-wrap font-mono text-sm text-emerald-300">
@@ -485,19 +481,19 @@ export default function TestPage() {
 
           {outcome && isSql && (
             <div>
-              <p className="mb-1 text-sm font-medium text-slate-600">
+              <p className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-300">
                 Kết quả chạy thử
               </p>
               <ResultsTable outcome={outcome} />
             </div>
           )}
 
-          <nav className="flex items-center justify-between gap-4 border-t border-slate-200 pt-5">
+          <nav className="flex items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-700 pt-5">
             {index > 0 ? (
               <button
                 type="button"
                 onClick={() => goTo(index - 1)}
-                className="text-sm text-slate-600 hover:text-indigo-600"
+                className="text-sm text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400"
               >
                 ← Câu trước
               </button>
@@ -508,7 +504,7 @@ export default function TestPage() {
               <button
                 type="button"
                 onClick={() => goTo(index + 1)}
-                className="text-sm text-slate-600 hover:text-indigo-600"
+                className="text-sm text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400"
               >
                 Câu tiếp →
               </button>
@@ -519,7 +515,7 @@ export default function TestPage() {
         </div>
 
         {isSql && (
-          <div className="lg:col-span-1">
+          <div className="lg:col-span-1 lg:self-start">
             <SchemaReference onInsert={insert} />
           </div>
         )}

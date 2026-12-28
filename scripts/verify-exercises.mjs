@@ -1,4 +1,4 @@
-// Kiểm tra: thực thi toàn bộ solutionSql của các bài tập trên schema SQLite thật.
+// Kiểm tra: thực thi solutionSql của bài tập và ví dụ bài giảng sau khi dịch Oracle sang SQLite.
 import { readFileSync } from 'node:fs';
 import { transform } from 'esbuild';
 import initSqlJs from 'sql.js';
@@ -28,11 +28,29 @@ async function loadExercises() {
   return import(url);
 }
 
+async function loadSqlExecution() {
+  const dialect = await transform(readFileSync('src/lib/oracleDialect.ts', 'utf8'), {
+    loader: 'ts',
+    format: 'esm',
+  });
+  const dialectUrl =
+    'data:text/javascript;base64,' + Buffer.from(dialect.code).toString('base64');
+  const execution = await transform(readFileSync('src/lib/sqlExecution.ts', 'utf8'), {
+    loader: 'ts',
+    format: 'esm',
+  });
+  const code = execution.code.replace(
+    /from ['"]\.\/oracleDialect['"]/,
+    `from ${JSON.stringify(dialectUrl)}`,
+  );
+  return import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
+}
+
 const { SCHEMA_SQL } = await loadTs('src/db/schema.ts');
 const { EXERCISES } = await loadExercises();
 const { LESSONS } = await loadTs('src/content/lessons.ts');
 const { CONTENT_COUNTS } = await loadTs('src/content/counts.ts');
-const { runSql } = await loadTs('src/lib/sqlExecution.ts');
+const { runSql } = await loadSqlExecution();
 
 if (CONTENT_COUNTS.lessons !== LESSONS.length || CONTENT_COUNTS.exercises !== EXERCISES.length) {
   throw new Error('Content counts are out of date. Update src/content/counts.ts.');
@@ -62,6 +80,22 @@ for (const ex of EXERCISES) {
     console.log(`FAIL   ${ex.id}  ${ex.title}  ::  ${e.message}`);
   }
   db.close();
+}
+
+for (const lesson of LESSONS) {
+  for (const block of lesson.blocks) {
+    if (block.kind !== 'code') continue;
+    const db = new SQL.Database();
+    db.run(SCHEMA_SQL);
+    try {
+      const outcome = runSql(db, block.sql);
+      if (outcome.error) throw new Error(outcome.error);
+    } catch (e) {
+      fails++;
+      console.log(`FAIL   lesson:${lesson.slug}  ::  ${e.message}`);
+    }
+    db.close();
+  }
 }
 
 console.log('--------------------------------------------------');
